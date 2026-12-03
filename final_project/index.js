@@ -19,6 +19,8 @@ app.use("/customer/auth/*", function auth(req,res,next){
         jwt.verify(token, "access", (err, user) => {
             if (!err) {
                 req.user = user;
+                console.log("req.user");
+                console.log(req.user);
                 next(); // Proceed to the next middleware
             } else {
                 return res.status(403).json({ message: "User not authenticated" });
@@ -27,6 +29,9 @@ app.use("/customer/auth/*", function auth(req,res,next){
     } else {
         return res.status(403).json({ message: "User not logged in" });
     }
+    // req.user = "arthur";
+    // console.log(req.user);
+    // next();
 });
  
 const PORT =5000;

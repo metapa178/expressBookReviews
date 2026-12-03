@@ -1,0 +1,4 @@
+curl -b cookies.txt -X PUT http://localhost:5000/customer/auth/review/2?review=superbe
+{"message":"review stored"}
+curl -b cookies.txt -X PUT http://localhost:5000/customer/auth/review/2?review=formidable
+{"message":"review stored"}

@@ -1,0 +1,6 @@
+curl -X POST http://localhost:5000/register -H "Content-Type: application/json" -d "{\"username\":\"arthur\", \"pass\":\"art\"}"
+{"message":"veuillez donner un username et password valide"}
+c:\projets\nodejs\expressBookReviews\expressBookReviews\final_project>curl -X POST http://localhost:5000/register -H "Content-Type: application/json" -d "{\"username\":\"arthur\", \"password\":\"art\"}"
+{"message":"le user arthur à été enregistré"}
+c:\projets\nodejs\expressBookReviews\expressBookReviews\final_project>curl -X POST http://localhost:5000/register -H "Content-Type: application/json" -d "{\"username\":\"arthur\", \"password\":\"art\"}"
+{"message":"le user arthur existe déja"}

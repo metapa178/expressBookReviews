@@ -1,0 +1,6 @@
+curl -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d "{\"username\":\"arthur\", \"pass\":\"art\"}"
+{"message":"Error logging in"}
+c:\projets\nodejs\expressBookReviews\expressBookReviews\final_project>curl -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d "{\"username\":\"arthur\", \"password\":\"at\"}"
+{"message":"Invalid Login. Check username and password"}
+c:\projets\nodejs\expressBookReviews\expressBookReviews\final_project>curl -X POST http://localhost:5000/customer/login -H "Content-Type: application/json" -d "{\"username\":\"arthur\", \"password\":\"art\"}"
+User successfully logged in

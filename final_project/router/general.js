@@ -6,39 +6,84 @@ const public_users = express.Router();
 
 
 public_users.post("/register", (req,res) => {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+  let username = req.body.username;
+  let password = req.body.password;
+
+  console.log(username);
+  console.log(password);
+
+  if (username && password) {
+    if (isValid(username)) {
+      users.push({"username":username, "password":password});
+      res.status(200).json({message:"le user "+username+ " à été enregistré"});
+    }else{
+      res.status(400).json({message:"le user "+username+ " existe déja"});
+    }
+  }else{
+         res.status(400).json({message:"veuillez donner un username et password valide"});
+  }
 });
+
+
+let getBookPromise = new Promise ((resolve, reject) =>{
+  resolve(JSON.stringify(books,null,4));
+}
+);
 
 // Get the book list available in the shop
 public_users.get('/',function (req, res) {
-  
-  return res.send(JSON.stringify(books,null,4));
+  getBookPromise.then((successMessage) => {
+    return res.send(successMessage);
+  })
 });
 
 // Get book details based on ISBN
-public_users.get('/isbn/:isbn',function (req, res) {
-   let isbn = req.params.isbn;
+//public_users.get('/isbn/:isbn',function (req, res) {
+//   let isbn = req.params.isbn;
 
-  return res.send(JSON.stringify(books[isbn],null,4));
- });
-  
+//  return res.send(JSON.stringify(books[isbn],null,4));
+// });
+public_users.get('/isbn/:isbn', function (req, res) {
+  const isbn = req.params.isbn;
+
+  const getBookByIsbn = new Promise((resolve, reject) => {
+    if (books[isbn]) {
+      resolve(books[isbn]);
+    } else {
+      reject(new Error("Book not found"));
+    }
+  });
+
+  getBookByIsbn
+    .then((book) => res.status(200).send(JSON.stringify(book, null, 4)))
+    .catch((err) => res.status(404).json({ message: err.message }));
+});  
+
 // Get book details based on author
 public_users.get('/author/:author',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+  
+  let author = req.params.author;
+
+  let b = Object.values(books).filter((b) => b.author === author);
+
+  return res.send(JSON.stringify(b,null,4));
 });
 
 // Get all books based on title
 public_users.get('/title/:title',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+
+  let title = req.params.title;
+
+  let b = Object.values(books).filter((b) => b.title === title);
+
+  return res.send(JSON.stringify(b,null,4));
 });
 
 //  Get book review
 public_users.get('/review/:isbn',function (req, res) {
-  //Write your code here
-  return res.status(300).json({message: "Yet to be implemented"});
+  let isbn = req.params.isbn;
+
+  return res.send(books[isbn].reviews);
 });
 
 module.exports.general = public_users;
