@@ -60,24 +60,59 @@ public_users.get('/isbn/:isbn', function (req, res) {
 });  
 
 // Get book details based on author
-public_users.get('/author/:author',function (req, res) {
+// public_users.get('/author/:author',function (req, res) {
   
-  let author = req.params.author;
+//   let author = req.params.author;
 
-  let b = Object.values(books).filter((b) => b.author === author);
+//   let b = Object.values(books).filter((b) => b.author === author);
 
-  return res.send(JSON.stringify(b,null,4));
-});
+//   return res.send(JSON.stringify(b,null,4));
+// });
+
+public_users.get('/author/:author', function (req, res) {
+  const author = req.params.author;
+
+  const getBookByAuthor = new Promise((resolve, reject) => {
+    const b = Object.values(books).filter((b) => b.author === author);
+    if (b.length > 0) {
+      resolve(b);
+    } else {
+      reject(new Error("Book not found"));
+    }
+  });
+
+  getBookByAuthor
+    .then((book) => res.status(200).send(JSON.stringify(book, null, 4)))
+    .catch((err) => res.status(404).json({ message: err.message }));
+});  
+
 
 // Get all books based on title
-public_users.get('/title/:title',function (req, res) {
+// public_users.get('/title/:title',function (req, res) {
 
-  let title = req.params.title;
+//   let title = req.params.title;
 
-  let b = Object.values(books).filter((b) => b.title === title);
+//   let b = Object.values(books).filter((b) => b.title === title);
 
-  return res.send(JSON.stringify(b,null,4));
-});
+//   return res.send(JSON.stringify(b,null,4));
+// });
+
+public_users.get('/title/:title', function (req, res) {
+  const title = req.params.title;
+
+  const getBookByTitle = new Promise((resolve, reject) => {
+    const b = Object.values(books).filter((b) => b.title === title);
+    if (b.length > 0) {
+      resolve(b);
+    } else {
+      reject(new Error("Book not found"));
+    }
+  });
+
+  getBookByTitle
+    .then((book) => res.status(200).send(JSON.stringify(book, null, 4)))
+    .catch((err) => res.status(404).json({ message: err.message }));
+});  
 
 //  Get book review
 public_users.get('/review/:isbn',function (req, res) {
@@ -85,5 +120,7 @@ public_users.get('/review/:isbn',function (req, res) {
 
   return res.send(books[isbn].reviews);
 });
+
+
 
 module.exports.general = public_users;

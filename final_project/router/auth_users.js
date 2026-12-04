@@ -3,7 +3,7 @@ const jwt = require('jsonwebtoken');
 let books = require("./booksdb.js");
 const regd_users = express.Router();
 
-let users = [{"username":"arthur", "password":"art"}, {"username":"marianne", "password":"mar"}];
+let users = [];
 
 const isValid = (username)=>{ 
   let u = users.find((p)=>{return p.username === username;});
